@@ -1,0 +1,50 @@
+{
+  "hullName": "Fiddler Drone",
+  "hullId": "kocc_fiddler_drone",
+  "hullSize": "FIGHTER",
+  "spriteName": "graphics/ships/fiddler_drone/fiddler_drone.png",
+  "style": "LOW_TECH",
+  "height": 20,
+  "width": 18,
+  "center": [9, 13],
+  "collisionRadius": 19,
+  "shieldCenter": [0, -0],
+  "shieldRadius": 17,
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "id": "WS0001",
+      "size": "SMALL",
+      "type": "ENERGY",
+      "mount": "HIDDEN",
+      "arc": 32,
+      "angle": -142,
+      "locations": [-8.5, 3.5]
+    },
+    {
+      "id": "WS0002",
+      "size": "SMALL",
+      "type": "ENERGY",
+      "mount": "HIDDEN",
+      "arc": 32,
+      "angle": 142,
+      "locations": [-8.5, -3.5]
+    }
+  ],
+  "engineSlots": [
+    {
+      "location": [4, -0],
+      "length": 6,
+      "width": 4,
+      "angle": 0,
+      "contrailSize": 30,
+      "style": "LOW_TECH"
+    }
+  ],
+  "bounds": [
+    6, -8,
+    -12, -9,
+    -12, 9,
+    6, 8
+  ]
+}

@@ -4,12 +4,21 @@ starsector mod featuring designs based on the Ko Combine design.
 
 Current ship Ideas:
 
+ship names:
+
+Stoddard = keeper of horses
+
+Ansel: Means "with divine protection."
+
+Callum: Means "dove," often associated with peace and spiritual guidance.
+
 Drone Catalog:
 
 Ramming Drone: TBD
 Mining Blaster Drone: TBD
 Shield Projector Drone: TBD
 Repair Drone: TBD
+close combat "cutting" drone-- fiddler crab
 
 frigate Catalog: TBD
 
