@@ -1,0 +1,3 @@
+id,variant,tags,tier,rarity,fleet pts,op cost,formation,range,attackRunRange,attackPositionOffset,num,role,role desc,refit,base value,,,,,,,,,,,,,number
+kocc_blaster_drone.wing,kocc_blaster_drone_Main,"base_bp, fighter2, fighter",0,,6,8,V,4000,500,0,2,BOMBER,Heavy Miner,10,2000,,,,,,,,,,,,,1
+kocc_fiddler_drone.wing,kocc_fiddler_drone_miner,"base_bp, fighter2, fighter",0,,4,2,CLAW,4000,1000,0,6,INTERCEPTOR,Drone,5,1500,,,,,,,,,,,,,2
