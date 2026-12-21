@@ -6,7 +6,7 @@
   "style": "LOW_TECH",
   "height": 20,
   "width": 18,
-  "center": [9, 13],
+  "center": [9, 7.5],
   "collisionRadius": 19,
   "shieldCenter": [0, -0],
   "shieldRadius": 17,
@@ -17,34 +17,34 @@
       "size": "SMALL",
       "type": "ENERGY",
       "mount": "HIDDEN",
-      "arc": 32,
-      "angle": -142,
-      "locations": [-8.5, 3.5]
+      "arc": 19,
+      "angle": -25,
+      "locations": [7.5, 4.5]
     },
     {
       "id": "WS0002",
       "size": "SMALL",
       "type": "ENERGY",
       "mount": "HIDDEN",
-      "arc": 32,
-      "angle": 142,
-      "locations": [-8.5, -3.5]
+      "arc": 19,
+      "angle": 25,
+      "locations": [7.5, -4.5]
     }
   ],
   "engineSlots": [
     {
-      "location": [4, -0],
+      "location": [-6, -0],
       "length": 6,
       "width": 4,
-      "angle": 0,
+      "angle": 180,
       "contrailSize": 30,
       "style": "LOW_TECH"
     }
   ],
   "bounds": [
-    6, -8,
-    -12, -9,
-    -12, 9,
-    6, 8
+    11.5, -8,
+    -6.5, -8,
+    -6.5, 8,
+    11.5, 8
   ]
 }
