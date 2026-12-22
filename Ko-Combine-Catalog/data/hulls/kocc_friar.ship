@@ -1,0 +1,116 @@
+{
+  "hullName": "Friar",
+  "hullId": "kocc_friar",
+  "hullSize": "FRIGATE",
+  "spriteName": "graphics/ships/kocc_friar.png",
+  "style": "LOW_TECH",
+  "height": 365,
+  "width": 440,
+  "center": [217, 194.5],
+  "collisionRadius": 228.5,
+  "shieldCenter": [0, -0],
+  "shieldRadius": 215,
+  "viewOffset": 0,
+  "builtInMods": [
+    "civgrade",
+    "repair_gantry"
+  ],
+  "builtInWings": [
+    "kocc_blaster_drone.wing",
+    "kocc_blaster_drone.wing"
+  ],
+  "weaponSlots": [
+    {
+      "id": "WS0001",
+      "size": "MEDIUM",
+      "type": "COMPOSITE",
+      "mount": "TURRET",
+      "arc": 270,
+      "angle": 0,
+      "locations": [55, -82.5]
+    },
+    {
+      "id": "WS0002",
+      "size": "SMALL",
+      "type": "BALLISTIC",
+      "mount": "TURRET",
+      "arc": 360,
+      "angle": 0,
+      "locations": [-9, 7.5]
+    },
+    {
+      "id": "WS0003",
+      "size": "SMALL",
+      "type": "UNIVERSAL",
+      "mount": "HARDPOINT",
+      "arc": 60,
+      "angle": 0,
+      "locations": [84.5, -134]
+    },
+    {
+      "id": "WS0004",
+      "size": "SMALL",
+      "type": "UNIVERSAL",
+      "mount": "HARDPOINT",
+      "arc": 60,
+      "angle": 0,
+      "locations": [84, 18.5]
+    },
+    {
+      "id": "LB 1",
+      "size": "LARGE",
+      "type": "LAUNCH_BAY",
+      "mount": "HIDDEN",
+      "arc": 360,
+      "angle": 0,
+      "locations": [
+        -6, 128,
+        52.5, 127
+      ]
+    },
+    {
+      "id": "LB 2",
+      "size": "LARGE",
+      "type": "LAUNCH_BAY",
+      "mount": "HIDDEN",
+      "arc": 360,
+      "angle": 0,
+      "locations": [
+        -6, -27.5,
+        54.5, -27.5
+      ]
+    }
+  ],
+  "engineSlots": [
+    {
+      "location": [-112.5, 129.5],
+      "length": 50,
+      "width": 20,
+      "angle": 180,
+      "contrailSize": 30,
+      "style": "LOW_TECH"
+    },
+    {
+      "location": [-113, -136],
+      "length": 50,
+      "width": 20,
+      "angle": 180,
+      "contrailSize": 30,
+      "style": "LOW_TECH"
+    },
+    {
+      "location": [-118, -2.5],
+      "length": 50,
+      "width": 30,
+      "angle": 180,
+      "contrailSize": 30,
+      "style": "LOW_TECH"
+    }
+  ],
+  "bounds": [
+    -104, -163,
+    94, -166.5,
+    94, 166.5,
+    -104, 163
+  ]
+}
