@@ -4,12 +4,12 @@
   "hullSize": "FRIGATE",
   "spriteName": "graphics/ships/kocc_aux_shepherd.png",
   "style": "LOW_TECH",
-  "height": 328,
-  "width": 292,
-  "center": [146, 164],
-  "collisionRadius": 198,
-  "shieldCenter": [0, 0],
-  "shieldRadius": 159,
+  "height": 107,
+  "width": 91,
+  "center": [47.5, 49.5],
+  "collisionRadius": 103,
+  "shieldCenter": [0, -0],
+  "shieldRadius": 84.5,
   "viewOffset": 0,
   "builtInWings": [
     "borer_wing"
@@ -22,7 +22,7 @@
       "mount": "HARDPOINT",
       "arc": 30,
       "angle": 0,
-      "locations": [77.5, -57]
+      "locations": [34.5, -23]
     },
     {
       "id": "WS0002",
@@ -31,7 +31,7 @@
       "mount": "TURRET",
       "arc": 260,
       "angle": -50,
-      "locations": [-14.5, -67.5]
+      "locations": [-1.5, -26.5]
     },
     {
       "id": "WS0003",
@@ -41,33 +41,33 @@
       "arc": 260,
       "angle": -50,
       "locations": [
-        -7, 61,
-        55, 60
+        107.5, -37.5,
+        169.5, -38.5
       ]
     }
   ],
   "engineSlots": [
     {
-      "location": [-127, 63],
-      "length": 50,
-      "width": 30,
+      "location": [-45, 23.5],
+      "length": 23.5,
+      "width": 12,
       "angle": 180,
-      "contrailSize": 30,
+      "contrailSize": 12,
       "style": "LOW_TECH"
     },
     {
-      "location": [-126, -59],
-      "length": 50,
-      "width": 30,
+      "location": [-43.5, -24.5],
+      "length": 23.5,
+      "width": 12,
       "angle": 180,
-      "contrailSize": 30,
+      "contrailSize": 12,
       "style": "LOW_TECH"
     }
   ],
   "bounds": [
-    -106, -101,
-    111, -98.5,
-    111, 98.5,
-    -106, 101
+    -37.5, -40,
+    42.5, -37.5,
+    42.5, 37.5,
+    -37.5, 40
   ]
 }
