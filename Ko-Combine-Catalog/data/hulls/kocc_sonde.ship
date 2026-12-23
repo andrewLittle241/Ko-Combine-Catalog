@@ -11,6 +11,10 @@
   "shieldCenter": [0, 0],
   "shieldRadius": 61.5,
   "viewOffset": 0,
+  "builtInMods": [
+    "civgrade",
+    "surveying_equipment"
+  ],
   "weaponSlots": [
     {
       "id": "WS0001",

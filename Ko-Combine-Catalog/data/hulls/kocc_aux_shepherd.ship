@@ -11,6 +11,10 @@
   "shieldCenter": [0, -0],
   "shieldRadius": 84.5,
   "viewOffset": 0,
+  "builtInMods": [
+    "repair_gantry",
+    "surveying_equipment"
+  ],
   "builtInWings": [
     "borer_wing"
   ],
