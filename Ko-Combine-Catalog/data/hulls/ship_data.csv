@@ -3,3 +3,5 @@ Herder,kocc_herder,Cruiser,Low Tech,maneuveringjets,8,10000,1000,8000,1000,150,7
 Ko Blaster,kocc_blaster_drone,,Low Tech,flarelauncher_fighter,,750,100,1200,,100,0,,100,200,200,150,30,10,NONE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 Fiddler,kocc_fiddler_drone,,Low Tech,,,200,25,400,,400,,,100,200,200,180,360,5,NONE,,,,,,,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,1.5
 Friar,kocc_friar,Destroyer,Low Tech,maneuveringjets,6,2400,200,2000,1250,100,46,2,90,120,70,90,180,400,OMNI,,90,0.5,1.2,,,30,60,150,80,2,40,9,20000,,8,20,240,0.25,3,6,,,,,,,,,CARRIER,"base_bp, ind",,,,0.5,2,3,,
+Sonde,kocc_sonde,Frigate,Low Tech,kocc_core_sampler_strike,4,1200,200,1500,1250,100,23,,90,120,70,90,180,200,OMNI,,90,0.5,1.2,,,15,30,100,40,1,40,9,10000,,8,20,240,0.25,3,3,,,33,,,,,,,"base_bp, ind",,,,0.5,2,2,,
+Aux Shepherd,kocc_aux_shepherd,Drone Tender,Low Tech,maneuveringjets,4,1200,200,1500,1250,100,23,1,90,120,70,90,180,200,OMNI,,90,0.5,1.2,,,15,30,100,40,1,40,9,10000,,8,20,240,0.25,3,3,,,33,,,,,,CARRIER,"base_bp, ind, hegemony",,,,0.5,2,2,,216

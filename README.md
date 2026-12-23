@@ -28,16 +28,23 @@ Core-Sample drill missile
 Drone Catalog:
 
 Ramming Drone: TBD
-Mining Blaster Drone: TBD
+Mining Blaster Drone: Drone fitted with a mining blaster to help break down asteroids into more manageable chucks for smaller drones.
+
 Shield Projector Drone: TBD
+
 Repair Drone: TBD
-close combat "cutting" drone-- fiddler crab
+
+Fiddler Crab Drone: Premium version of the borer drone outfitted with 2 mining lasers at the expense of having to be much closer to use them effectively. 
 
 frigate Catalog: 
 
-"moutain cracker": shepard with a large impact dart launcher
+Aux Shepherd: a shepherd hull made to be military grade, targeted at certain milierestic markets
+
+Sonde Core Sampler: Shepherd class hull refitted to launch 1 massive core sampler "drone" used to locate large amounts of metals within asteroids.  rumors of accidents involving the drone locking onto ships are simply Tri-Tachyon propaganda
 
 Destroyer Catalog: TBD
+
+Friar Drone Tender: 2 shepherd class hulls welded together to be able to pull the space and resources of both ships to allow deployment of Mining Blaster Drones.
 
 "dust cloud" Area-Denial:  converted Gas-skimmer used to make a nebula on demand weapon.  these cloud hurt sensors and range but can explode when explosions go off in them.  the ship is known to explode rather easily itsself.
 

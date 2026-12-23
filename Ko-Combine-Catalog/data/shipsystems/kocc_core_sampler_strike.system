@@ -1,0 +1,15 @@
+{
+	"id":"kocc_core_sampler_strike",
+	"type":"WEAPON",
+	"aiType":"WEAPON_BOOST",
+	"weaponDataId":"kocc_core_sampler_srm",
+	"useSound":"system_flare_launcher",
+
+	"fadeActivationSoundOnChargedown":true,
+	"outOfUsesSound":"gun_out_of_ammo",
+	
+}
+
+
+
+
