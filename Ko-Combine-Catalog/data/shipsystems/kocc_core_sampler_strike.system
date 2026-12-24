@@ -1,7 +1,7 @@
 {
 	"id":"kocc_core_sampler_strike",
 	"type":"WEAPON",
-	"aiType":"WEAPON_BOOST",
+	"aiType":"FLARE",
 	"weaponDataId":"kocc_core_sampler_srm",
 	"useSound":"system_flare_launcher",
 
