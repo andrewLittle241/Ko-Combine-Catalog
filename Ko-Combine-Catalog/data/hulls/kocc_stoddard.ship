@@ -1,0 +1,263 @@
+{
+  "hullName": "Stoddard Shepherd Tender",
+  "hullId": "kocc_stoddard",
+  "hullSize": "CRUISER",
+  "spriteName": "graphics/ships/kocc_stoddard.png",
+  "style": "LOW_TECH",
+  "height": 1044,
+  "width": 486,
+  "center": [241.5, 522],
+  "collisionRadius": 563,
+  "shieldCenter": [0, -0],
+  "shieldRadius": 540.5,
+  "viewOffset": 0,
+  "builtInMods": [
+    "civgrade",
+    "repair_gantry"
+  ],
+  "builtInWings": [
+    "kocc_shepherd_fighter_wing",
+    "kocc_shepherd_fighter_wing",
+    "kocc_shepherd_fighter_wing",
+    "kocc_shepherd_fighter_wing",
+    "kocc_shepherd_fighter_wing",
+    "kocc_shepherd_fighter_wing"
+  ],
+  "weaponSlots": [
+    {
+      "id": "WS0001",
+      "size": "SMALL",
+      "type": "BALLISTIC",
+      "mount": "TURRET",
+      "arc": 300,
+      "angle": 0,
+      "locations": [415, 31]
+    },
+    {
+      "id": "WS0002",
+      "size": "SMALL",
+      "type": "BALLISTIC",
+      "mount": "TURRET",
+      "arc": 300,
+      "angle": 0,
+      "locations": [372.5, 42.5]
+    },
+    {
+      "id": "WS0003",
+      "size": "SMALL",
+      "type": "BALLISTIC",
+      "mount": "TURRET",
+      "arc": 300,
+      "angle": 45.5,
+      "locations": [334, 90]
+    },
+    {
+      "id": "WS0004",
+      "size": "SMALL",
+      "type": "BALLISTIC",
+      "mount": "TURRET",
+      "arc": 300,
+      "angle": 45.5,
+      "locations": [298, 92]
+    },
+    {
+      "id": "WS0005",
+      "size": "SMALL",
+      "type": "BALLISTIC",
+      "mount": "TURRET",
+      "arc": 300,
+      "angle": 0,
+      "locations": [347.5, -48.5]
+    },
+    {
+      "id": "WS0006",
+      "size": "SMALL",
+      "type": "BALLISTIC",
+      "mount": "TURRET",
+      "arc": 300,
+      "angle": -45.5,
+      "locations": [334.5, -97]
+    },
+    {
+      "id": "WS0007",
+      "size": "SMALL",
+      "type": "BALLISTIC",
+      "mount": "TURRET",
+      "arc": 300,
+      "angle": -44.5,
+      "locations": [298, -99.5]
+    },
+    {
+      "id": "WS0008",
+      "size": "SMALL",
+      "type": "BALLISTIC",
+      "mount": "TURRET",
+      "arc": 300,
+      "angle": 0,
+      "locations": [-317, 63.5]
+    },
+    {
+      "id": "WS0009",
+      "size": "MEDIUM",
+      "type": "MISSILE",
+      "mount": "TURRET",
+      "arc": 270,
+      "angle": -50,
+      "locations": [-320, -62]
+    },
+    {
+      "id": "LB 1",
+      "size": "LARGE",
+      "type": "LAUNCH_BAY",
+      "mount": "HIDDEN",
+      "arc": 360,
+      "angle": 0,
+      "locations": [
+        172.5, -190.5,
+        176.5, -297.5
+      ]
+    },
+    {
+      "id": "LB 2",
+      "size": "LARGE",
+      "type": "LAUNCH_BAY",
+      "mount": "HIDDEN",
+      "arc": 360,
+      "angle": 0,
+      "locations": [
+        -16.5, -192.5,
+        -15.5, -295.5
+      ]
+    },
+    {
+      "id": "LB 3",
+      "size": "LARGE",
+      "type": "LAUNCH_BAY",
+      "mount": "HIDDEN",
+      "arc": 360,
+      "angle": 0,
+      "locations": [
+        -209.5, -188.5,
+        -209.5, -307.5
+      ]
+    },
+    {
+      "id": "LB 4",
+      "size": "LARGE",
+      "type": "LAUNCH_BAY",
+      "mount": "HIDDEN",
+      "arc": 360,
+      "angle": 0,
+      "locations": [
+        -208.5, 275.5,
+        -214.5, 433.5
+      ]
+    },
+    {
+      "id": "LB 5",
+      "size": "LARGE",
+      "type": "LAUNCH_BAY",
+      "mount": "HIDDEN",
+      "arc": 360,
+      "angle": 0,
+      "locations": [
+        -6.5, 279.5,
+        -8.5, 439.5
+      ]
+    },
+    {
+      "id": "LB 6",
+      "size": "LARGE",
+      "type": "LAUNCH_BAY",
+      "mount": "HIDDEN",
+      "arc": 360,
+      "angle": 0,
+      "locations": [
+        187.5, 281.5,
+        187.5, 438.5
+      ]
+    }
+  ],
+  "engineSlots": [
+    {
+      "location": [-471, 107.5],
+      "length": 90,
+      "width": 40,
+      "angle": 180,
+      "contrailSize": 60,
+      "style": "LOW_TECH"
+    },
+    {
+      "location": [-503.5, 41],
+      "length": 63,
+      "width": 28,
+      "angle": 180,
+      "contrailSize": 26,
+      "style": "LOW_TECH"
+    },
+    {
+      "location": [-499.5, 68.5],
+      "length": 50,
+      "width": 15,
+      "angle": 180,
+      "contrailSize": 15,
+      "style": "LOW_TECH"
+    },
+    {
+      "location": [-493, 9.5],
+      "length": 30,
+      "width": 10,
+      "angle": 180,
+      "contrailSize": 30,
+      "style": "LOW_TECH"
+    },
+    {
+      "location": [-492, -15.5],
+      "length": 30,
+      "width": 10,
+      "angle": 180,
+      "contrailSize": 30,
+      "style": "LOW_TECH"
+    },
+    {
+      "location": [-500.5, -46.5],
+      "length": 63,
+      "width": 28,
+      "angle": 180,
+      "contrailSize": 28,
+      "style": "LOW_TECH"
+    },
+    {
+      "location": [-496, -75],
+      "length": 50,
+      "width": 15,
+      "angle": 180,
+      "contrailSize": 15,
+      "style": "LOW_TECH"
+    },
+    {
+      "location": [-471.5, -114.5],
+      "length": 90,
+      "width": 40,
+      "angle": 180,
+      "contrailSize": 60,
+      "style": "LOW_TECH"
+    }
+  ],
+  "bounds": [
+    -503.5, -85.5,
+    -378.5, -133.5,
+    -309.5, -69.5,
+    -294.5, -157.5,
+    256.5, -157.5,
+    264.5, -81.5,
+    459.5, -11.5,
+    459.5, 86.5,
+    264.5, 156.5,
+    256.5, 232.5,
+    -294.5, 232.5,
+    -309.5, 144.5,
+    -378.5, 208.5,
+    -503.5, 160.5
+  ]
+}
