@@ -1,0 +1,2 @@
+name,id,tier,rarity,tech/manufacturer,tags,uiTags,base value,unlocked,hidden,hiddenEverywhere,cost_frigate,cost_dest,cost_cruiser,cost_capital,script,desc,short,sModDesc,sprite
+Prospecting Charge,ko_ram_fuse,0,,,no_drop,,1000,,TRUE,TRUE,0,0,0,0,com.Ko_Combine_Catalog.hullmods.RamDroneHullMod,Autonomous ramming fuse,Autonomous ramming fuse,Autonomous ramming fuse,graphics/hullmods/heavy_armor.png

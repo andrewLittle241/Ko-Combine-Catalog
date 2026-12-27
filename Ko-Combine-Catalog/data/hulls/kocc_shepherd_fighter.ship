@@ -1,0 +1,73 @@
+{
+  "hullName": "Tended Shepherd",
+  "hullId": "kocc_shepherd_fighter",
+  "hullSize": "FIGHTER",
+  "spriteName": "graphics/ships/kocc_shepherd_fighter.png",
+  "style": "LOW_TECH",
+  "height": 92,
+  "width": 78,
+  "center": [39, 46],
+  "collisionRadius": 65,
+  "shieldCenter": [0, 0],
+  "shieldRadius": 51.5,
+  "viewOffset": 0,
+  "builtInWings": [
+    "borer_wing"
+  ],
+  "weaponSlots": [
+    {
+      "id": "WS0001",
+      "size": "SMALL",
+      "type": "BALLISTIC",
+      "mount": "TURRET",
+      "arc": 300,
+      "angle": -52,
+      "locations": [-5, -22]
+    },
+    {
+      "id": "WS0002",
+      "size": "SMALL",
+      "type": "UNIVERSAL",
+      "mount": "HARDPOINT",
+      "arc": 30,
+      "angle": 0,
+      "locations": [25.5, -18.5]
+    },
+    {
+      "id": "LB 1",
+      "size": "LARGE",
+      "type": "LAUNCH_BAY",
+      "mount": "HIDDEN",
+      "arc": 360,
+      "angle": 0,
+      "locations": [
+        -4, 19,
+        18, 18.5
+      ]
+    }
+  ],
+  "engineSlots": [
+    {
+      "location": [-40, 19.5],
+      "length": 30,
+      "width": 10,
+      "angle": 180,
+      "contrailSize": 30,
+      "style": "LOW_TECH"
+    },
+    {
+      "location": [-40, -19.5],
+      "length": 30,
+      "width": 10,
+      "angle": -180,
+      "contrailSize": 30,
+      "style": "LOW_TECH"
+    }
+  ],
+  "bounds": [
+    -36, -30.5,
+    32, -30.5,
+    32, 30.5,
+    -36, 30.5
+  ]
+}

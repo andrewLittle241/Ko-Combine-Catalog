@@ -1,0 +1,77 @@
+{
+  "hullName": "Aux Shepherd",
+  "hullId": "kocc_aux_shepherd",
+  "hullSize": "FRIGATE",
+  "spriteName": "graphics/ships/kocc_aux_shepherd.png",
+  "style": "LOW_TECH",
+  "height": 107,
+  "width": 91,
+  "center": [47.5, 49.5],
+  "collisionRadius": 103,
+  "shieldCenter": [0, -0],
+  "shieldRadius": 84.5,
+  "viewOffset": 0,
+  "builtInMods": [
+    "repair_gantry",
+    "surveying_equipment"
+  ],
+  "builtInWings": [
+    "borer_wing"
+  ],
+  "weaponSlots": [
+    {
+      "id": "WS0001",
+      "size": "SMALL",
+      "type": "UNIVERSAL",
+      "mount": "HARDPOINT",
+      "arc": 30,
+      "angle": 0,
+      "locations": [34.5, -23]
+    },
+    {
+      "id": "WS0002",
+      "size": "SMALL",
+      "type": "BALLISTIC",
+      "mount": "TURRET",
+      "arc": 260,
+      "angle": -50,
+      "locations": [-1.5, -26.5]
+    },
+    {
+      "id": "WS0003",
+      "size": "SMALL",
+      "type": "LAUNCH_BAY",
+      "mount": "HIDDEN",
+      "arc": 260,
+      "angle": -50,
+      "locations": [
+        107.5, -37.5,
+        169.5, -38.5
+      ]
+    }
+  ],
+  "engineSlots": [
+    {
+      "location": [-45, 23.5],
+      "length": 23.5,
+      "width": 12,
+      "angle": 180,
+      "contrailSize": 12,
+      "style": "LOW_TECH"
+    },
+    {
+      "location": [-43.5, -24.5],
+      "length": 23.5,
+      "width": 12,
+      "angle": 180,
+      "contrailSize": 12,
+      "style": "LOW_TECH"
+    }
+  ],
+  "bounds": [
+    -37.5, -40,
+    42.5, -37.5,
+    42.5, 37.5,
+    -37.5, 40
+  ]
+}
