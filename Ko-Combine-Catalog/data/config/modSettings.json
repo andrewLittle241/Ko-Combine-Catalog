@@ -1,0 +1,15 @@
+{
+  "ko_ram_drone": {
+    "detonationBuffer": 18.0,
+    "armingBuffer": 220.0,
+    "maxDamage": 900.0,
+    "minDamage": 300.0,
+    "coreRadius": 60.0,
+    "explosionRadius": 140.0,
+    "searchRange": 1600.0,
+    "turnDeadbandDeg": 5.0,
+    "beaconSprite": "graphics/fx/emp_glow_128.png",
+    "sparkIntervalBase": 0.14,
+    "sparkIntervalMin": 0.025
+  }
+}

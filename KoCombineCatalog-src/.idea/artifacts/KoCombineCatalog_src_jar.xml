@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="KoCombineCatalog-src:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/KoCombineCatalog_src_jar</output-path>
+    <root id="archive" name="KoCombineCatalog-src.jar">
+      <element id="module-output" name="KoCombineCatalog-src" />
+    </root>
+  </artifact>
+</component>

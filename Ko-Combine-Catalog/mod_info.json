@@ -1,9 +1,13 @@
 {
-	"id":"Ko-Combine-Catalog",
-	"name":"Ko-Combine-Catalog",
-	"author":"Unbroken",
-	"version":"0.1",
-	"description":"Enables additonal ships themed on the Ko Combine Shepherd",
-	"gameVersion":"0.98a-RC6",
-	"jars":[]
+  "id": "ko_combine_catalog",
+  "name": "Ko Combine Catalog",
+  "author": "Ko Combine",
+  "version": "0.1.0",
+  "description": "Enables ships based on the shepherd and Ko Combine industrial ship company",
+  "gameVersion": "0.98.5a",
+  "jars": ["jars/KoCombineCatalog.jar"],
+  "dependencies": [
+    { "id": "lw_lazylib", "name": "LazyLib" },
+    { "id": "MagicLib", "name": "MagicLib" }
+  ]
 }
