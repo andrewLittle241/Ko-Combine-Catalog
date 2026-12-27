@@ -6,10 +6,10 @@
     "threatAmount": 25,
     "threatArc": 60
   },
-  "statsScript": "com.Ko_Combine_Catalog.shipsystems.NebulaDeploymentSystem",
+  "statsScript": "com.Ko_Combine_Catalog.shipsystems.Nebula_Cloud.NebulaDeploymentSystem",
   "useSound": "system_emp_emitter_activate",
   "loopSound": "system_emp_emitter_loop",
   "outOfAmmoSound": "gun_out_of_ammo",
   "aiType": "CUSTOM",
-  aiScript: "com.Ko_Combine_Catalog.shipsystems.NebulaDeploymentAI"
+  aiScript: "com.Ko_Combine_Catalog.shipsystems.Nebula_Cloud.NebulaDeploymentAI"
 }

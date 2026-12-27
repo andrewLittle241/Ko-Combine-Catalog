@@ -27,7 +27,8 @@ Core-Sample drill missile
 
 Drone Catalog:
 
-Ramming Drone: TBD
+Ramming Drone: Ko COmbine Prospecting Pick drone allows for cheap disposable sampling of large asteroids
+
 Mining Blaster Drone: Drone fitted with a mining blaster to help break down asteroids into more manageable chucks for smaller drones.
 
 Shield Projector Drone: TBD
@@ -46,7 +47,7 @@ Destroyer Catalog: TBD
 
 Friar Drone Tender: 2 shepherd class hulls welded together to be able to pull the space and resources of both ships to allow deployment of Mining Blaster Drones.
 
-"dust cloud" Area-Denial:  converted Gas-skimmer used to make a nebula on demand weapon.  these cloud weaken sensors and range but can explode when explosions go off in them.  the ship is known to explode rather easily itself.
+Pneuma "dust cloud" Area-Denial:  converted Gas-skimmer used to make a nebula on demand weapon.  these cloud weaken sensors and range but can explode when explosions go off in them.  the ship is known to explode rather easily itself.
 
 Cruiser Catalog:
 

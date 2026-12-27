@@ -1,4 +1,4 @@
-package com.Ko_Combine_Catalog.shipsystems;
+package com.Ko_Combine_Catalog.shipsystems.Core_Sampler_Strike;
 
 import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
@@ -18,6 +18,7 @@ public class CoreSamplerStrikeAI implements ShipSystemAIScript {
     private static final float DEFAULT_MAX_RANGE = 1100f;
     private static final float EVAL_INTERVAL_DEFAULT = 0.45f;
     private static final float EVAL_INTERVAL_LOW_AMMO = 1.0f;
+    private static final String STRIKE_WEAPON_ID = "kocc_core_sampler_srm";
 
     private ShipAPI ship;
     private ShipSystemAPI system;
@@ -71,16 +72,14 @@ public class CoreSamplerStrikeAI implements ShipSystemAIScript {
     }
 
     private float resolveStrikeRange() {
-        if (system.getSpecAPI() != null && system.getSpecAPI().getWeaponDataId() != null) {
-            String weaponId = system.getSpecAPI().getWeaponDataId();
-            for (WeaponAPI w : ship.getAllWeapons()) {
-                if (w.getSpec() != null && weaponId.equals(w.getSpec().getWeaponId())) {
-                    return Math.max(400f, w.getRange() * 0.9f);
-                }
+        for (WeaponAPI w : ship.getAllWeapons()) {
+            if (w.getSpec() != null && STRIKE_WEAPON_ID.equals(w.getSpec().getWeaponId())) {
+                return Math.max(400f, w.getRange() * 0.9f);
             }
         }
         return DEFAULT_MAX_RANGE;
     }
+
 
     private ShipAPI pickBestTarget(ShipAPI currentTarget, float maxRange) {
         List<ShipAPI> enemies = AIUtils.getNearbyEnemies(ship, maxRange);

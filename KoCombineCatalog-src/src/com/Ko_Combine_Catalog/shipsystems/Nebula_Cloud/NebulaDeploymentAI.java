@@ -1,4 +1,4 @@
-package com.Ko_Combine_Catalog.shipsystems;
+package com.Ko_Combine_Catalog.shipsystems.Nebula_Cloud;
 
 import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
