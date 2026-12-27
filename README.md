@@ -4,26 +4,22 @@ starsector mod featuring designs based on the Ko Combine design.
 
 Current ship Ideas:
 
-ship names:
+possible ship names:
 
 Stoddard = keeper of horses
-
 Ansel: Means "with divine protection."
-
 Callum: Means "dove," often associated with peace and spiritual guidance.
 
 
 Weapon Catalog:
 
-Hydraulic Rock-splitter claw arm: massive damage meele weapon.
+Hydraulic Rock-splitter claw arm: massive damage melee weapon. TBD 
 
-Slag ejector: close range shotgun ejecting proccessing byproducts from on board factories
+Slag ejector: close range shotgun ejecting proccessing byproducts from on board factories. TBD 
 
 Missile catalog:
 
-asteroid repositioning  missile (plate mover??)
-
-Core-Sample drill missile
+asteroid repositioning  missile (plate mover??) TBD 
 
 Drone Catalog:
 
@@ -43,7 +39,7 @@ Aux Shepherd: a shepherd hull made to be military grade, targeted at certain mil
 
 Sonde Core Sampler: Shepherd class hull refitted to launch 1 massive core sampler "drone" used to locate large amounts of metals within asteroids.  rumors of accidents involving the drone locking onto ships are simply Tri-Tachyon propaganda
 
-Destroyer Catalog: TBD
+Destroyer Catalog:
 
 Friar Drone Tender: 2 shepherd class hulls welded together to be able to pull the space and resources of both ships to allow deployment of Mining Blaster Drones.
 
