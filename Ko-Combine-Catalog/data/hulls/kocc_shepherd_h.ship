@@ -1,6 +1,6 @@
 {
-  "hullName": "Aux Shepherd",
-  "hullId": "kocc_aux_shepherd",
+  "hullName": "Shepherd(H)",
+  "hullId": "kocc_shepherd_h",
   "hullSize": "FRIGATE",
   "spriteName": "graphics/ships/kocc_aux_shepherd.png",
   "style": "LOW_TECH",

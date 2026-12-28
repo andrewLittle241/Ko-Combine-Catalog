@@ -1,7 +1,7 @@
 {
   "variantId": "kocc_aux_shepherd_variant",
-  "hullId": "kocc_aux_shepherd",
-  "displayName": "Aux Shepherd",
+  "hullId": "kocc_shepherd_h",
+  "displayName": "Shepherd(H)",
   "goalVariant": false,
   "fluxCapacitors": 0,
   "fluxVents": 0,

@@ -32,7 +32,7 @@
 		"kocc_sonde_variant":3
 	},
 
-	# carriers
+
 	"carrierSmall":{
 		"kocc_aux_shepherd_variant":3,
 		"kocc_friar_variant":3,
