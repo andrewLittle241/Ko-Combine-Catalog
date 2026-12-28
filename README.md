@@ -35,7 +35,7 @@ Fiddler Crab Drone: Premium version of the borer drone outfitted with 2 mining l
 
 frigate Catalog: 
 
-Aux Shepherd: a shepherd hull made to be military grade, targeted at certain milierestic markets.
+Shepherd(H): a shepherd hull made to be military grade, targeted at certain milierestic markets.
 
 Sonde Core Sampler: Shepherd class hull refitted to launch 1 massive core sampler "drone" used to locate large amounts of metals within asteroids.  rumors of accidents involving the drone locking onto ships are simply Tri-Tachyon propaganda
 
@@ -53,4 +53,4 @@ Herder Class Cruiser = colussus shepherd combo ship.
 
 Capital Catalog:
 
-Omniphage Capital = large capital ship that "consumes" wreck chunks mid combat to produce more drones (potentally sheperds) mid combat for its ability.
+Omniphage Capital = large capital ship that "consumes" wreck chunks mid combat to produce more drones mid combat for its ability.
