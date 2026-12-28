@@ -1,0 +1,54 @@
+{
+	"combatSmallForSmallFleet":{
+		"kocc_aux_shepherd_variant":3,
+		"kocc_sonde_variant":3,
+		"fallback":{"combatSmall":1}
+	},
+
+	"combatSmall":{
+		"kocc_aux_shepherd_variant":3,
+		"kocc_sonde_variant":3,
+		"fallback":{"combatMedium":0.5}
+	},
+
+	"combatMedium":{
+		"kocc_pneuma_variant":10,
+		"fallback":{"combatSmall":1}
+	},
+
+	"combatLarge":{
+		"kocc_stoddard_variant":5,
+		"fallback":{"combatMedium":1}
+	},
+
+	"combatFreighterLarge":{
+		"kocc_herder_variant":4,
+		"fallback":{"combatFreighterMedium":1}
+	},
+	
+	"civilianRandom":{
+		"kocc_herder_variant":6,
+		"kocc_aux_shepherd_variant":3,
+		"kocc_sonde_variant":3
+	},
+
+	# carriers
+	"carrierSmall":{
+		"kocc_aux_shepherd_variant":3,
+		"kocc_friar_variant":3,
+		"fallback":{"carrierMedium":0.5},
+		"fallback2":{"carrierLarge":0.25}
+	},
+
+	"carrierLarge":{
+		"kocc_stoddard_variant":5,
+		"fallback":{"carrierMedium":1},
+		"fallback2":{"carrierSmall":1}
+	},
+
+	"freighterMedium":{
+		"kocc_herder_variant":10,
+		"fallback":{"freighterSmall":1},
+		"fallback2":{"freighterLarge":0.5}
+	}
+}
