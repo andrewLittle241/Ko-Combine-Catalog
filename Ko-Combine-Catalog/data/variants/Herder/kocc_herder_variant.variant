@@ -1,0 +1,22 @@
+{
+  "variantId": "kocc_herder_variant",
+  "hullId": "kocc_herder",
+  "displayName": "Herder",
+  "goalVariant": false,
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "quality": 1,
+  "permaMods": [],
+  "hullMods": [],
+  "weaponGroups": [
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS0007": "miningblaster"
+      }
+    }
+  ],
+  "modules": [],
+  "wings": []
+}
