@@ -2,25 +2,24 @@ package com.Ko_Combine_Catalog.shipsystems.Wreck_Salvage;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
+import com.fs.starfarer.api.combat.CombatEngineLayers;
 import com.fs.starfarer.api.combat.CombatFleetManagerAPI;
+import com.fs.starfarer.api.combat.FighterLaunchBayAPI;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipAPI.HullSize;
 import com.fs.starfarer.api.combat.ShipSystemAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.fleet.FleetMemberType;
+import com.fs.starfarer.api.graphics.SpriteAPI;
 import com.fs.starfarer.api.impl.combat.BaseShipSystemScript;
-import com.fs.starfarer.api.combat.FighterLaunchBayAPI;
 import com.fs.starfarer.api.loading.WeaponSlotAPI;
-import com.fs.starfarer.api.util.Misc;
 import java.awt.Color;
 import java.util.List;
 import org.lazywizard.lazylib.MathUtils;
 import org.lazywizard.lazylib.VectorUtils;
 import org.lwjgl.util.vector.Vector2f;
 import org.magiclib.util.MagicRender;
-
-
 
 public class WreckSalvageDroneSystem extends BaseShipSystemScript {
 
@@ -29,6 +28,7 @@ public class WreckSalvageDroneSystem extends BaseShipSystemScript {
 
     private ShipAPI lockedWreck = null;
     private HullSize lockedHullSize = null;
+    private float consumeTimer = 0f;
     private boolean executedPayload = false;
 
     @Override
@@ -40,7 +40,14 @@ public class WreckSalvageDroneSystem extends BaseShipSystemScript {
 
     @Override
     public String getInfoText(ShipSystemAPI system, ShipAPI ship) {
-        if (system.isActive()) return "DISASSEMBLING";
+        if (system.isActive()) {
+            if (lockedHullSize != null) {
+                float duration = getConsumeDuration(lockedHullSize);
+                int pct = Math.min(100, Math.round((consumeTimer / duration) * 100f));
+                return "DISASSEMBLING " + pct + "%";
+            }
+            return "DISASSEMBLING";
+        }
         ShipAPI wreck = findWreckInFront(ship, MAX_RANGE, CONE_HALF_ANGLE);
         if (wreck == null) return "NO WRECK IN ARC";
         return "TARGET: " + wreck.getHullSpec().getHullName().toUpperCase();
@@ -54,23 +61,37 @@ public class WreckSalvageDroneSystem extends BaseShipSystemScript {
         CombatEngineAPI engine = Global.getCombatEngine();
         if (engine == null || engine.isPaused()) return;
 
+        float dt = engine.getElapsedInLastFrame();
+
         // 1. Lock onto a wreck on initial activation
         if (state == State.IN && lockedWreck == null) {
             lockedWreck = findWreckInFront(ship, MAX_RANGE, CONE_HALF_ANGLE);
             if (lockedWreck != null) {
                 lockedHullSize = lockedWreck.getHullSize();
             }
+            consumeTimer = 0f;
             executedPayload = false;
         }
 
-        // 2. Render red & orange cutting laser while active
+        HullSize activeSize = (lockedHullSize != null)
+                ? lockedHullSize
+                : (lockedWreck != null ? lockedWreck.getHullSize() : HullSize.FRIGATE);
+        float requiredDuration = getConsumeDuration(activeSize);
+
+        // 2. Advance consume timer & render red/orange cutting laser while active
         if ((state == State.IN || state == State.ACTIVE) && lockedWreck != null && lockedWreck.isHulk()) {
+            consumeTimer += dt;
+            float progress = Math.min(1f, consumeTimer / requiredDuration);
+
             Vector2f origin = getBowOrigin(ship);
             Vector2f target = lockedWreck.getLocation();
-            renderRedOrangeLaser(origin, target, effectLevel);
+            float beamIntensity = Math.max(effectLevel, 0.35f + 0.65f * progress);
+            renderRedOrangeLaser(engine, origin, target, beamIntensity);
+            spawnSalvageStreamParticles(engine, origin, target, lockedWreck.getCollisionRadius(), progress);
 
-            // Sparks along the wreck hull
-            if (Math.random() < 0.45) {
+            // Sparks ramp up as the wreck nears full disassembly
+            float sparkChance = 0.30f + 0.50f * progress;
+            if (Math.random() < sparkChance) {
                 engine.addHitParticle(
                         MathUtils.getRandomPointInCircle(target, lockedWreck.getCollisionRadius() * 0.4f),
                         MathUtils.getRandomPointInCircle(new Vector2f(), 140f),
@@ -82,34 +103,48 @@ public class WreckSalvageDroneSystem extends BaseShipSystemScript {
             }
         }
 
-        // 3. Destroy the wreck and deploy drones once the beam peaks / finishes
-        if (!executedPayload && (state == State.OUT || effectLevel >= 0.95f)) {
+        // 3. Destroy the wreck and deploy drones once scaled consume time completes (or on OUT fallback)
+        boolean finishedTimer = lockedWreck != null && consumeTimer >= requiredDuration;
+        if (!executedPayload && (finishedTimer || state == State.OUT)) {
             executedPayload = true;
 
             if (lockedWreck != null) {
-                Vector2f wreckPos = new Vector2f(lockedWreck.getLocation());
-                HullSize size = (lockedHullSize != null) ? lockedHullSize : lockedWreck.getHullSize();
-
                 destroyWreck(engine, lockedWreck);
-                deployDronesForHullSize(engine, ship, size);
+                deployDronesForHullSize(engine, ship, activeSize);
             }
 
-            lockedWreck = null;
-            lockedHullSize = null;
+            resetState();
         }
 
         if (state == State.IDLE) {
-            lockedWreck = null;
-            lockedHullSize = null;
-            executedPayload = false;
+            resetState();
         }
     }
 
     @Override
     public void unapply(MutableShipStatsAPI stats, String id) {
+        resetState();
+    }
+
+    private void resetState() {
         lockedWreck = null;
         lockedHullSize = null;
+        consumeTimer = 0f;
         executedPayload = false;
+    }
+
+    public static float getConsumeDuration(HullSize size) {
+        switch (size) {
+            case CAPITAL_SHIP:
+                return 12.0f;
+            case CRUISER:
+                return 7.0f;
+            case DESTROYER:
+                return 5f;
+            case FRIGATE:
+            default:
+                return 5.0f;
+        }
     }
 
     public static ShipAPI findWreckInFront(ShipAPI source, float maxRange, float coneHalfAngle) {
@@ -146,7 +181,7 @@ public class WreckSalvageDroneSystem extends BaseShipSystemScript {
         return MathUtils.getPointOnCircumference(ship.getLocation(), offset, ship.getFacing());
     }
 
-    private static void renderRedOrangeLaser(Vector2f start, Vector2f end, float intensity) {
+    private static void renderRedOrangeLaser(CombatEngineAPI engine, Vector2f start, Vector2f end, float intensity) {
         float dx = end.x - start.x;
         float dy = end.y - start.y;
         float length = (float) Math.hypot(dx, dy);
@@ -155,27 +190,52 @@ public class WreckSalvageDroneSystem extends BaseShipSystemScript {
         Vector2f mid = new Vector2f((start.x + end.x) * 0.5f, (start.y + end.y) * 0.5f);
         float angle = VectorUtils.getAngle(start, end);
 
-        // Outer crimson/red glow
-        MagicRender.singleframe(
-                Global.getSettings().getSprite("fx", "beam_red_outer"), // swap to your sprite ID
-                mid,
-                new Vector2f(length, 28f * intensity),
-                angle,
-                new Color(255, 35, 15, 170),
-                true,
-                com.fs.starfarer.api.combat.CombatEngineLayers.ABOVE_SHIPS_AND_MISSILES_LAYER
-        );
+        SpriteAPI outerSprite = tryGetSprite("fx", "beam_red_outer");
+        SpriteAPI innerSprite = tryGetSprite("fx", "beam_orange_core");
 
-        // Inner bright orange core
-        MagicRender.singleframe(
-                Global.getSettings().getSprite("fx", "beam_orange_core"), // swap to your sprite ID
-                mid,
-                new Vector2f(length, 11f * intensity),
-                angle,
-                new Color(255, 165, 40, 240),
-                true,
-                com.fs.starfarer.api.combat.CombatEngineLayers.ABOVE_SHIPS_AND_MISSILES_LAYER
-        );
+        if (outerSprite != null) {
+            MagicRender.singleframe(
+                    outerSprite,
+                    mid,
+                    new Vector2f(length, 28f * intensity),
+                    angle,
+                    new Color(255, 35, 15, 170),
+                    true,
+                    CombatEngineLayers.ABOVE_SHIPS_AND_MISSILES_LAYER
+            );
+        }
+
+        if (innerSprite != null) {
+            MagicRender.singleframe(
+                    innerSprite,
+                    mid,
+                    new Vector2f(length, 11f * intensity),
+                    angle,
+                    new Color(255, 165, 40, 240),
+                    true,
+                    CombatEngineLayers.ABOVE_SHIPS_AND_MISSILES_LAYER
+            );
+        }
+
+        if (outerSprite == null || innerSprite == null) {
+            engine.spawnEmpArcVisual(
+                    start,
+                    null,
+                    end,
+                    null,
+                    16f * intensity,
+                    new Color(255, 45, 15, 200),
+                    new Color(255, 175, 50, 255)
+            );
+        }
+    }
+
+    private static SpriteAPI tryGetSprite(String category, String key) {
+        try {
+            return Global.getSettings().getSprite(category, key);
+        } catch (RuntimeException ex) {
+            return null;
+        }
     }
 
     private static void destroyWreck(CombatEngineAPI engine, ShipAPI wreck) {
@@ -185,7 +245,6 @@ public class WreckSalvageDroneSystem extends BaseShipSystemScript {
         Global.getSoundPlayer().playSound("explosion_ship", 1.0f, 1.0f, loc, new Vector2f());
         engine.removeEntity(wreck);
     }
-
 
     private static void deployDronesForHullSize(
             CombatEngineAPI engine,
@@ -240,7 +299,6 @@ public class WreckSalvageDroneSystem extends BaseShipSystemScript {
                     spawnAngle = facing;
                 }
             } else {
-                // Fallback: fan drones out around the hull if the ship has no launch bays
                 float spreadOffset = (count == 1) ? 0f : MathUtils.getRandomNumberInRange(-65f, 65f);
                 spawnAngle = MathUtils.clampAngle(facing + 180f + spreadOffset);
                 pos = MathUtils.getPointOnCircumference(
@@ -264,12 +322,65 @@ public class WreckSalvageDroneSystem extends BaseShipSystemScript {
                 drone.setCaptain(owner.getCaptain());
                 drone.getMutableStats().getFighterRefitTimeMult().modifyMult("wreck_salvage", 0.5f);
 
-                // Small nudge along the bay/launch vector so drones clear the hull
                 Vector2f launchVel = MathUtils.getPointOnCircumference(new Vector2f(), 120f, spawnAngle);
                 Vector2f.add(drone.getVelocity(), launchVel, drone.getVelocity());
             }
         }
         fleetManager.setSuppressDeploymentMessages(false);
+    }
+
+    private static void spawnSalvageStreamParticles(
+            CombatEngineAPI engine,
+            Vector2f bowOrigin,
+            Vector2f wreckLocation,
+            float wreckRadius,
+            float progress
+    ) {
+        float dx = bowOrigin.x - wreckLocation.x;
+        float dy = bowOrigin.y - wreckLocation.y;
+        float dist = (float) Math.hypot(dx, dy);
+        if (dist < 1f) return;
+
+        // Unit vector pointing from wreck -> ship
+        float dirX = dx / dist;
+        float dirY = dy / dist;
+
+        // Perpendicular vector for subtle stream width
+        float perpX = -dirY;
+        float perpY = dirX;
+
+        int particlesThisFrame = (progress > 0.65f) ? 3 : 2;
+        Color yellowCore = new Color(255, 225, 70, 240);
+
+        for (int i = 0; i < particlesThisFrame; i++) {
+            // Sample along the beam (biased slightly closer to the wreck)
+            float t = MathUtils.getRandomNumberInRange(0.05f, 0.85f);
+            float lateralOffset = MathUtils.getRandomNumberInRange(-18f, 18f);
+            float startJitter = (t < 0.25f) ? wreckRadius * 0.25f : 0f;
+
+            Vector2f spawnPos = new Vector2f(
+                    wreckLocation.x + dx * t + perpX * lateralOffset + dirX * MathUtils.getRandomNumberInRange(-startJitter, startJitter),
+                    wreckLocation.y + dy * t + perpY * lateralOffset + dirY * MathUtils.getRandomNumberInRange(-startJitter, startJitter)
+            );
+
+            float speed = MathUtils.getRandomNumberInRange(360f, 620f);
+            Vector2f vel = new Vector2f(
+                    dirX * speed + perpX * MathUtils.getRandomNumberInRange(-35f, 35f),
+                    dirY * speed + perpY * MathUtils.getRandomNumberInRange(-35f, 35f)
+            );
+
+            float size = MathUtils.getRandomNumberInRange(5f, 11f);
+            float duration = Math.min(0.65f, (dist * (1f - t)) / Math.max(speed, 1f));
+
+            engine.addHitParticle(
+                    spawnPos,
+                    vel,
+                    size,
+                    0.85f,
+                    Math.max(0.12f, duration),
+                    yellowCore
+            );
+        }
     }
 
 }
