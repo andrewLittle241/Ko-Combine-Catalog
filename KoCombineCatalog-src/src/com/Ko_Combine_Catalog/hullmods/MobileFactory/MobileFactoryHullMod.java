@@ -6,7 +6,7 @@ import com.fs.starfarer.api.combat.ShipAPI;
 
 public class MobileFactoryHullMod extends BaseHullMod {
 
-    public static final String HULLMOD_ID = "mobile_factory";
+    public static final String HULLMOD_ID = "kocc_mobile_factory";
 
 
     @Override

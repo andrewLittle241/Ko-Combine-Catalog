@@ -5,7 +5,6 @@ import com.fs.starfarer.api.combat.BaseEveryFrameCombatPlugin;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.input.InputEventAPI;
-import com.Ko_Combine_Catalog.hullmods.MobileFactory.MobileFactoryHullMod;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
@@ -15,16 +14,20 @@ import java.util.Set;
 public class MobileFactoryCombatPlugin extends BaseEveryFrameCombatPlugin {
 
     public static final String PERSISTENT_KEY = "$mobileFactory_pendingKills";
-
+    public static MobileFactoryCombatPlugin ACTIVE_INSTANCE = null;
 
     private CombatEngineAPI engine;
     private final Set<String> countedShipIds = new HashSet<>();
     private final Map<ShipAPI.HullSize, Integer> killCounts = new EnumMap<>(ShipAPI.HullSize.class);
     private boolean playerHasFactory = false;
+    private boolean flushed = false;
 
     @Override
     public void init(CombatEngineAPI engine) {
         this.engine = engine;
+        this.flushed = false;
+        ACTIVE_INSTANCE = this;
+        Global.getLogger(MobileFactoryCombatPlugin.class).info("MF: combat plugin init()");
         for (ShipAPI.HullSize size : ShipAPI.HullSize.values()) {
             killCounts.put(size, 0);
         }
@@ -46,18 +49,25 @@ public class MobileFactoryCombatPlugin extends BaseEveryFrameCombatPlugin {
                 continue;
             }
 
-            if (ship.getOwner() == 0 && !playerHasFactory) {
+            if (ship.getOriginalOwner() == 0 && !playerHasFactory) {
                 if (ship.getVariant() != null
                         && ship.getVariant().hasHullMod(MobileFactoryHullMod.HULLMOD_ID)) {
                     playerHasFactory = true;
+                    Global.getLogger(MobileFactoryCombatPlugin.class)
+                            .info("MF: detected player factory on ship " + ship.getName());
                 }
             }
 
-            if (ship.getOwner() == 1 && (ship.isHulk() || ship.getHitpoints() <= 0f)) {
+            if (ship.getOriginalOwner() == 1 && (ship.isHulk() || ship.getHitpoints() <= 0f)) {
                 String id = ship.getId();
                 if (id != null && countedShipIds.add(id)) {
                     ShipAPI.HullSize size = ship.getHullSize();
                     killCounts.put(size, killCounts.getOrDefault(size, 0) + 1);
+                    Global.getLogger(MobileFactoryCombatPlugin.class)
+                            .info("MF: counted enemy hulk id=" + id
+                                    + " owner=" + ship.getOwner()
+                                    + " origOwner=" + ship.getOriginalOwner()
+                                    + " size=" + size);
                 }
             }
         }
@@ -67,8 +77,19 @@ public class MobileFactoryCombatPlugin extends BaseEveryFrameCombatPlugin {
         }
     }
 
-    private void flushToPersistentData() {
+    public void flushToPersistentData() {
+        if (flushed) {
+            return;
+        }
+
+        Global.getLogger(MobileFactoryCombatPlugin.class)
+                .info("MF: flush playerHasFactory=" + playerHasFactory + " kills=" + killCounts);
+
         if (!playerHasFactory || countedShipIds.isEmpty()) {
+            return;
+        }
+
+        if (Global.getSector() == null) {
             return;
         }
 
@@ -89,5 +110,6 @@ public class MobileFactoryCombatPlugin extends BaseEveryFrameCombatPlugin {
 
         killCounts.clear();
         countedShipIds.clear();
+        flushed = true;
     }
 }

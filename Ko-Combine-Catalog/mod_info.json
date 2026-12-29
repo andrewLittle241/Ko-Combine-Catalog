@@ -1,7 +1,8 @@
 {
   "id": "ko_combine_catalog",
   "name": "Ko Combine Catalog",
-  "author": "Ko Combine",
+  "modPlugin": "com.Ko_Combine_Catalog.KoCombineModPlugin",
+  "author": "Unbrokenxspirit",
   "version": "0.1.0",
   "description": "Enables ships based on the shepherd and Ko Combine industrial ship company",
   "gameVersion": "0.98.5a",

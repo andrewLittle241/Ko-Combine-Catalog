@@ -13,7 +13,8 @@
   "viewOffset": 0,
   "builtInMods": [
     "civgrade",
-    "repair_gantry"
+    "repair_gantry",
+    "kocc_mobile_factory"
   ],
   "weaponSlots": [
     {
