@@ -1,7 +1,7 @@
 {
   "hullName": "Stoddard Shepherd Tender",
   "hullId": "kocc_stoddard",
-  "hullSize": "CRUISER",
+  "hullSize": "CAPITAL_SHIP",
   "spriteName": "graphics/ships/kocc_stoddard.png",
   "style": "LOW_TECH",
   "height": 1044,
