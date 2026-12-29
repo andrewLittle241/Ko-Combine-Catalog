@@ -1,15 +1,23 @@
 {
-  "ko_ram_drone": {
-    "detonationBuffer": 18.0,
-    "armingBuffer": 220.0,
-    "maxDamage": 900.0,
-    "minDamage": 300.0,
-    "coreRadius": 60.0,
-    "explosionRadius": 140.0,
-    "searchRange": 1600.0,
-    "turnDeadbandDeg": 5.0,
-    "beaconSprite": "graphics/fx/emp_glow_128.png",
-    "sparkIntervalBase": 0.14,
-    "sparkIntervalMin": 0.025
+  "ko_combine_catalog": {
+    "ko_ram_drone_detonationBuffer": 18.0,
+    "ko_ram_drone_armingBuffer": 220.0,
+    "ko_ram_drone_maxDamage": 900.0,
+    "ko_ram_drone_minDamage": 300.0,
+    "ko_ram_drone_coreRadius": 60.0,
+    "ko_ram_drone_explosionRadius": 140.0,
+    "ko_ram_drone_searchRange": 1600.0,
+    "ko_ram_drone_turnDeadbandDeg": 5.0,
+    "ko_ram_drone_beaconSprite": "graphics/fx/emp_glow_128.png",
+    "ko_ram_drone_sparkIntervalBase": 0.14,
+    "ko_ram_drone_sparkIntervalMin": 0.025,
+    "mobileFactory_supplies_frigate": 2.0,
+    "mobileFactory_supplies_destroyer": 5.0,
+    "mobileFactory_supplies_cruiser": 10.0,
+    "mobileFactory_supplies_capital": 20.0,
+    "mobileFactory_extra_factory_multiplier": 0.5,
+    "mobileFactory_clamp_to_cargo_space": true
   }
+  
+  
 }
