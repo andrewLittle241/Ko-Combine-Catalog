@@ -10,12 +10,17 @@ import com.fs.starfarer.api.combat.ShipSystemAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.fleet.FleetMemberType;
 import com.fs.starfarer.api.impl.combat.BaseShipSystemScript;
+import com.fs.starfarer.api.combat.FighterLaunchBayAPI;
+import com.fs.starfarer.api.loading.WeaponSlotAPI;
 import com.fs.starfarer.api.util.Misc;
 import java.awt.Color;
+import java.util.List;
 import org.lazywizard.lazylib.MathUtils;
 import org.lazywizard.lazylib.VectorUtils;
 import org.lwjgl.util.vector.Vector2f;
 import org.magiclib.util.MagicRender;
+
+
 
 public class WreckSalvageDroneSystem extends BaseShipSystemScript {
 
@@ -86,7 +91,7 @@ public class WreckSalvageDroneSystem extends BaseShipSystemScript {
                 HullSize size = (lockedHullSize != null) ? lockedHullSize : lockedWreck.getHullSize();
 
                 destroyWreck(engine, lockedWreck);
-                deployDronesForHullSize(engine, ship, wreckPos, size);
+                deployDronesForHullSize(engine, ship, size);
             }
 
             lockedWreck = null;
@@ -155,7 +160,7 @@ public class WreckSalvageDroneSystem extends BaseShipSystemScript {
                 Global.getSettings().getSprite("fx", "beam_red_outer"), // swap to your sprite ID
                 mid,
                 new Vector2f(length, 28f * intensity),
-                angle - 90f,
+                angle,
                 new Color(255, 35, 15, 170),
                 true,
                 com.fs.starfarer.api.combat.CombatEngineLayers.ABOVE_SHIPS_AND_MISSILES_LAYER
@@ -166,7 +171,7 @@ public class WreckSalvageDroneSystem extends BaseShipSystemScript {
                 Global.getSettings().getSprite("fx", "beam_orange_core"), // swap to your sprite ID
                 mid,
                 new Vector2f(length, 11f * intensity),
-                angle - 90f,
+                angle,
                 new Color(255, 165, 40, 240),
                 true,
                 com.fs.starfarer.api.combat.CombatEngineLayers.ABOVE_SHIPS_AND_MISSILES_LAYER
@@ -185,7 +190,6 @@ public class WreckSalvageDroneSystem extends BaseShipSystemScript {
     private static void deployDronesForHullSize(
             CombatEngineAPI engine,
             ShipAPI owner,
-            Vector2f spawnCenter,
             HullSize wreckSize
     ) {
         String droneVariant;
@@ -193,7 +197,7 @@ public class WreckSalvageDroneSystem extends BaseShipSystemScript {
 
         switch (wreckSize) {
             case CAPITAL_SHIP:
-                droneVariant = "wasp_wing"; // or custom drone variant ID
+                droneVariant = "wasp_wing";
                 count = 4;
                 break;
             case CRUISER:
@@ -214,9 +218,38 @@ public class WreckSalvageDroneSystem extends BaseShipSystemScript {
         CombatFleetManagerAPI fleetManager = engine.getFleetManager(owner.getOwner());
         if (fleetManager == null) return;
 
+        List<FighterLaunchBayAPI> bays = owner.getLaunchBaysCopy();
+        boolean hasBays = bays != null && !bays.isEmpty();
+
+        float baseRadius = owner.getCollisionRadius() + 45f;
+        float facing = owner.getFacing();
+
         fleetManager.setSuppressDeploymentMessages(true);
         for (int i = 0; i < count; i++) {
-            Vector2f pos = MathUtils.getRandomPointInCircle(spawnCenter, 65f);
+            Vector2f pos;
+            float spawnAngle;
+
+            if (hasBays) {
+                FighterLaunchBayAPI bay = bays.get(i % bays.size());
+                WeaponSlotAPI slot = (bay != null) ? bay.getWeaponSlot() : null;
+                if (slot != null) {
+                    pos = slot.computePosition(owner);
+                    spawnAngle = MathUtils.clampAngle(facing + slot.getAngle());
+                } else {
+                    pos = MathUtils.getPointOnCircumference(owner.getLocation(), baseRadius, facing + 180f);
+                    spawnAngle = facing;
+                }
+            } else {
+                // Fallback: fan drones out around the hull if the ship has no launch bays
+                float spreadOffset = (count == 1) ? 0f : MathUtils.getRandomNumberInRange(-65f, 65f);
+                spawnAngle = MathUtils.clampAngle(facing + 180f + spreadOffset);
+                pos = MathUtils.getPointOnCircumference(
+                        owner.getLocation(),
+                        baseRadius + MathUtils.getRandomNumberInRange(0f, 35f),
+                        spawnAngle
+                );
+            }
+
             FleetMemberAPI member = Global.getFactory().createFleetMember(
                     FleetMemberType.FIGHTER_WING,
                     droneVariant
@@ -224,15 +257,19 @@ public class WreckSalvageDroneSystem extends BaseShipSystemScript {
             member.setOwner(owner.getOwner());
             member.getCrewComposition().setCrew(1);
 
-            ShipAPI drone = fleetManager.spawnFleetMember(member, pos, owner.getFacing(), 0f);
+            ShipAPI drone = fleetManager.spawnFleetMember(member, pos, spawnAngle, 0f);
             if (drone != null) {
                 drone.setDrone(true);
                 drone.setAlly(owner.isAlly());
                 drone.setCaptain(owner.getCaptain());
                 drone.getMutableStats().getFighterRefitTimeMult().modifyMult("wreck_salvage", 0.5f);
+
+                // Small nudge along the bay/launch vector so drones clear the hull
+                Vector2f launchVel = MathUtils.getPointOnCircumference(new Vector2f(), 120f, spawnAngle);
+                Vector2f.add(drone.getVelocity(), launchVel, drone.getVelocity());
             }
         }
         fleetManager.setSuppressDeploymentMessages(false);
-        //Misc.setFlagWithReason(owner.getMutableStats(), "wreck_salvage", null, false, 0f);
     }
+
 }
