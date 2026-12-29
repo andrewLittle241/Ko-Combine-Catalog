@@ -1,0 +1,18 @@
+{
+	"id": "kocc_wreck_salvage",
+	"type": "STAT_MOD",
+	"aiType": "CUSTOM",
+	"aiScript": "com.Ko_Combine_Catalog.shipsystems.Wreck_Salvage.WreckSalvageDroneAI",
+	"statsScript": "com.Ko_Combine_Catalog.shipsystems.Wreck_Salvage.WreckSalvageDroneSystem",
+
+	"useSound": "system_high_energy_focus_activate",
+	"loopSound": "system_high_energy_focus_loop",
+	"deactivateSound": "system_high_energy_focus_deactivate",
+	"outOfUsesSound": "gun_out_of_ammo",
+
+	"aiHints": {
+		"activeSpeedIncrease": 0,
+		"burstMovementPotential": 0,
+		"averageSpeedIncrease": 0
+	}
+}

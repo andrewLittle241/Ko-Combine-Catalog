@@ -11,6 +11,10 @@
   "shieldCenter": [0, -0],
   "shieldRadius": 255,
   "viewOffset": 0,
+  "builtInMods": [
+    "civgrade",
+    "repair_gantry"
+  ],
   "weaponSlots": [],
   "engineSlots": [
     {

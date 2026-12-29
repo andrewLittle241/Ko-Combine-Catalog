@@ -1,0 +1,8 @@
+{
+  "graphics": {
+    "fx": {
+      "beam_red_outer": "graphics/fx/beam_red_outer.png",
+      "beam_orange_core": "graphics/fx/beam_orange_core.png"
+    }
+  }
+}

@@ -118,7 +118,7 @@ public class WreckSalvageDroneSystem extends BaseShipSystemScript {
         float bestDist = Float.MAX_VALUE;
 
         for (ShipAPI candidate : engine.getShips()) {
-            if (!candidate.isHulk() || candidate.isPiece()) continue;
+            if (!candidate.isHulk()) continue;
             if (candidate.getHullSpec() == null) continue;
 
             float dist = MathUtils.getDistance(origin, candidate.getLocation());
