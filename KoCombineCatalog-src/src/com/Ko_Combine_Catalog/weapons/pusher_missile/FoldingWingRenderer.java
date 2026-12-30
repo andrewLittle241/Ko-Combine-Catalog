@@ -19,8 +19,8 @@ public class FoldingWingRenderer extends BaseCombatLayeredRenderingPlugin {
     private static final Logger LOG = Global.getLogger(FoldingWingRenderer.class);
 
     // Aligned to the widest gold collar on kocc_wing_missile_body.png (28x72)
-    public static final Vector2f COLLAR_LEFT_HINGE_OFFSET = new Vector2f(23.5f, 12.5f);
-    public static final Vector2f COLLAR_RIGHT_HINGE_OFFSET = new Vector2f(23.5f, -12.5f);
+    public static final Vector2f COLLAR_LEFT_HINGE_OFFSET = new Vector2f(23.5f, 8f);
+    public static final Vector2f COLLAR_RIGHT_HINGE_OFFSET = new Vector2f(23.5f, -8f);
 
     private static final float MAX_FRAME_DELTA = 0.1f;
     private static final float[] ADVANCE_MILESTONES = {0.5f, 1.0f, 1.5f, 2.0f};
@@ -199,8 +199,17 @@ public class FoldingWingRenderer extends BaseCombatLayeredRenderingPlugin {
 
     @Override
     public float getRenderRadius() {
-        return missile.getCollisionRadius() + 240f;
+        if (missile == null) return 500f;
+        float maxWingSpan = 0f;
+        if (leftWing != null) {
+            maxWingSpan = Math.max(maxWingSpan, Math.max(leftWing.getWidth(), leftWing.getHeight()));
+        }
+        if (rightWing != null) {
+            maxWingSpan = Math.max(maxWingSpan, Math.max(rightWing.getWidth(), rightWing.getHeight()));
+        }
+        return missile.getCollisionRadius() + maxWingSpan + 400f;
     }
+    
 
     @Override
     public void advance(float amount) {
