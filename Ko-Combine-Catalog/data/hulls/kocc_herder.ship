@@ -37,7 +37,7 @@
       "id": "WS0002",
       "size": "MEDIUM",
       "type": "MISSILE",
-      "mount": "TURRET",
+      "mount": "HARDPOINT",
       "arc": 30,
       "angle": 0,
       "locations": [68.5, -54.5]
@@ -126,7 +126,7 @@
     {
       "id": "WS0008",
       "size": "LARGE",
-      "type": "UNIVERSAL",
+      "type": "COMPOSITE",
       "mount": "TURRET",
       "arc": 180,
       "angle": 0,
@@ -135,7 +135,7 @@
   ],
   "engineSlots": [
     {
-      "location": [-106.5, 61.5],
+      "location": [-133, 65],
       "length": 30,
       "width": 10,
       "angle": 180,
@@ -143,7 +143,7 @@
       "style": "MIDLINE"
     },
     {
-      "location": [-106.5, 56],
+      "location": [-133, 59.5],
       "length": 30,
       "width": 10,
       "angle": 180,
@@ -151,7 +151,7 @@
       "style": "MIDLINE"
     },
     {
-      "location": [-106, 49],
+      "location": [-132.5, 52.5],
       "length": 30,
       "width": 10,
       "angle": 180,
@@ -159,7 +159,7 @@
       "style": "MIDLINE"
     },
     {
-      "location": [-107, 42.5],
+      "location": [-133.5, 46],
       "length": 30,
       "width": 10,
       "angle": 180,
@@ -167,7 +167,7 @@
       "style": "MIDLINE"
     },
     {
-      "location": [-108, -49.5],
+      "location": [-134.5, -46],
       "length": 30,
       "width": 10,
       "angle": 180,
@@ -175,7 +175,7 @@
       "style": "MIDLINE"
     },
     {
-      "location": [-107, -56],
+      "location": [-133.5, -52.5],
       "length": 30,
       "width": 10,
       "angle": 180,
@@ -183,7 +183,7 @@
       "style": "MIDLINE"
     },
     {
-      "location": [-107.5, -62.5],
+      "location": [-134, -59],
       "length": 30,
       "width": 10,
       "angle": 180,
@@ -191,7 +191,7 @@
       "style": "MIDLINE"
     },
     {
-      "location": [-107, -69],
+      "location": [-133.5, -65.5],
       "length": 30,
       "width": 10,
       "angle": 180,
@@ -199,7 +199,7 @@
       "style": "MIDLINE"
     },
     {
-      "location": [-90, 4],
+      "location": [-116.5, 7.5],
       "length": 30,
       "width": 10,
       "angle": 180,
@@ -207,7 +207,7 @@
       "style": "MIDLINE"
     },
     {
-      "location": [-90.5, -13.5],
+      "location": [-117, -10],
       "length": 30,
       "width": 10,
       "angle": 180,
